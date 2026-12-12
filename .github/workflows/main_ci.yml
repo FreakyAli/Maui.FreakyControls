@@ -8,20 +8,32 @@ on:
   pull_request:
     branches: [ "master" ]
 
+permissions:
+  contents: read
+
 jobs:
   build-plugin-ci:
 
     runs-on: windows-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
+
     - name: Setup .NET
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
-          dotnet-version: '10.0.x'
-          
-    - name: Restore
+        dotnet-version: '11.0.x'
+
+    - name: Restore workloads
       run: dotnet workload restore MAUI.FreakyControls/MAUI.FreakyControls.sln
-      
+
     - name: Build
-      run: dotnet build Maui.FreakyControls\Maui.FreakyControls.sln -c Release
+      run: dotnet build MAUI.FreakyControls/MAUI.FreakyControls.sln -c Release
+
+    - name: Test
+      run: dotnet test MAUI.FreakyControls/Maui.FreakyControls.Tests/Maui.FreakyControls.Tests.csproj -c Release --no-build
+
+    # Same pack command the release workflow runs, so packaging problems surface on the PR
+    # instead of when a release tag is pushed.
+    - name: Pack (validation only, not published)
+      run: dotnet pack MAUI.FreakyControls/MAUI.FreakyControls/Maui.FreakyControls.csproj -c Release --no-build -o artifacts
