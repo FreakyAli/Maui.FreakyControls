@@ -122,7 +122,7 @@
 	<ItemGroup>
 		<PackageReference Include="SkiaSharp.Views.Maui.Controls" Version="3.119.2" />
 		<PackageReference Include="Svg.Skia" Version="4.3.0" />
-		<PackageReference Include="FreakyEffects" Version="0.2.0" />
+		<PackageReference Include="FreakyEffects" Version="0.2.1" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
 		<PackageReference Include="FreakyKit.Utils" Version="1.0.1" />
 	</ItemGroup>
